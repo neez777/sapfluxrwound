@@ -1,0 +1,35 @@
+Package: sapfluxrwound
+Title: Wound Correction Coefficients for Heat Ratio Sap Flow Probes
+Version: 0.1.0
+Authors@R:
+    person("Grant", "Joyce", email = "neez1977@gmail.com",
+           role = c("aut", "cre"),
+           comment = c(ORCID = "0009-0001-1524-8303"))
+Description: Models the wound correction coefficients that heat ratio method
+    sap flow measurements need, for probes that have no published values. A
+    two-dimensional numerical model of a heat pulse in wounded sapwood
+    (Swanson and Whitfield (1981) <doi:10.1093/jxb/32.1.221>), calibrated to
+    the published tables for 5 and 6 mm needle spacing (Burgess et al. (2001)
+    <doi:10.1093/treephys/21.9.589>), is run for the probe's needle spacing,
+    needle diameter and heat pulse duration. Coefficients for spacings of 6.5
+    to 10 mm and needles of 1.0 to 2.0 mm are included. The results are saved
+    as a text file that the 'sapfluxr' package reads.
+License: GPL-3
+Encoding: UTF-8
+Language: en-AU
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.1.0)
+Imports:
+    parallel,
+    Rcpp (>= 1.0.0),
+    stats,
+    utils
+LinkingTo: Rcpp
+Suggests:
+    testthat (>= 3.0.0),
+    withr
+URL: https://github.com/neez777/sapfluxrwound
+BugReports: https://github.com/neez777/sapfluxrwound/issues
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2
