@@ -37,10 +37,10 @@ wound_model_settings <- function(overrides = list()) {
 #' Heat ratio velocity measured by a wounded probe set
 #'
 #' Runs the numerical model once per imposed heat pulse velocity and returns
-#' the velocity the heat ratio method would report, using the Burgess et al.
-#' (2001) convention that the coefficient tables were made with: the mean of
-#' the per-sample temperature ratios over the window counted from the start of
-#' the pulse, then `k / x * log(ratio) * 3600`.
+#' the velocity the heat ratio method would report: the mean of the per-sample
+#' temperature ratios over the window, then `k / x * log(ratio) * 3600`. The
+#' window is 60 to 100 s, as Burgess et al. (2001) used, counted here from the
+#' start of the pulse (they did not state the pulse length in their model).
 #'
 #' @param vc_cm_hr Imposed (true) heat pulse velocities, cm/hr.
 #' @param wound_cm Wound width, cm.

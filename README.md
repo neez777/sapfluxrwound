@@ -4,7 +4,7 @@ Wound correction coefficients for heat ratio method (HRM) sap flow probes.
 
 Drilling holes for the needles damages the sapwood around them, so a probe
 under-reads the flow. Burgess et al. (2001) published correction coefficients
-for needles 5 and 6 mm apart. sapfluxrwound makes them for other symmetrical
+for needles 5 and 6 mm from the heater. sapfluxrwound makes them for other symmetrical
 probes, with a numerical model of a heat pulse in wounded sapwood that
 reproduces the published tables to within 2%. It is a companion to
 [sapfluxr](https://github.com/neez777/sapfluxr), which applies the correction.
