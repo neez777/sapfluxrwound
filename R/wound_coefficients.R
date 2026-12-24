@@ -27,7 +27,7 @@ adjust_d_exponent <- 4.8
 #'   coefficients, interpolated to the probe's exact size.
 #'
 #' For any other symmetrical probe the numerical model is run with
-#' [model_wound_coefficients()], which is slow (about 50 minutes on one core
+#' [model_wound_coefficients()], which is slow (about 30 minutes on one core
 #' for 1.3 mm needles).
 #'
 #' Save the result with [save_wound_coefficients()] and give the file to

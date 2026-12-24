@@ -65,8 +65,8 @@ report, and fits \verb{Vc = b Vh + c Vh^2 + d Vh^3} and \verb{Vc = B Vh} through
 origin. With its default settings the model reproduces the published 5 mm
 and 6 mm tables to within 2\%.
 
-The model is slow. At the default settings one run takes about 12 s on one
-core, and a table takes (number of wound widths) x 9 runs: about 50
+The model is slow. At the default settings one run takes about 7 s on one
+core, and a table takes (number of wound widths) x 9 runs: about 30
 minutes on one core for the default 28 wound widths with 1.3 mm needles.
 Use \code{cores} to run in parallel, and save the result with
 \code{\link[=save_wound_coefficients]{save_wound_coefficients()}} so it only has to be made once.

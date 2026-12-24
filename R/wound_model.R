@@ -126,8 +126,8 @@ fit_wound_coefficients <- function(vh, vc) {
 #' origin. With its default settings the model reproduces the published 5 mm
 #' and 6 mm tables to within 2%.
 #'
-#' The model is slow. At the default settings one run takes about 12 s on one
-#' core, and a table takes (number of wound widths) x 9 runs: about 50
+#' The model is slow. At the default settings one run takes about 7 s on one
+#' core, and a table takes (number of wound widths) x 9 runs: about 30
 #' minutes on one core for the default 28 wound widths with 1.3 mm needles.
 #' Use `cores` to run in parallel, and save the result with
 #' [save_wound_coefficients()] so it only has to be made once.
@@ -243,7 +243,7 @@ model_wound_coefficients <- function(spacing,
 
   jobs <- expand.grid(vc = vc, wound = wound_diameters)
   message(sprintf(
-    "Modelling %d runs (%d wound widths x %d velocities) on %d core%s; at the default settings each run takes about 12 s on one core.",
+    "Modelling %d runs (%d wound widths x %d velocities) on %d core%s; at the default settings each run takes about 7 s on one core.",
     nrow(jobs), length(wound_diameters), length(vc), cores, if (cores == 1L) "" else "s"
   ))
   job_list <- lapply(seq_len(nrow(jobs)), function(i) {

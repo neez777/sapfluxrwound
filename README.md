@@ -38,7 +38,7 @@ Coefficients for these probes, with a 2 s pulse, are included and return at once
 | 5 and 6 mm | 1.3 mm | the tables of Burgess et al. (2001) |
 | 6.5 to 10 mm | 1.0 to 2.0 mm | the model |
 
-For any other probe the model runs, which takes about 50 minutes on one core
+For any other probe the model runs, which takes about 30 minutes on one core
 with 1.3 mm needles. Set `cores` to use more:
 
 ```r
