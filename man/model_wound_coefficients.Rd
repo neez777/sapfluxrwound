@@ -46,9 +46,9 @@ tables.}
 }
 \value{
 A data frame with one row per wound width: \code{spacing_mm},
-\code{needle_diameter_mm}, \code{pulse_s}, \code{wound_diameter_cm}, \code{b}, \code{c}, \code{d},
-\code{B_linear}, \code{r_squared} (of the linear fit) and \code{source} (see
-\code{\link[=wound_coefficients]{wound_coefficients()}}).
+\code{needle_diameter_mm}, \code{pulse_s}, \code{diffusivity_cm2_s},
+\code{wound_diameter_cm}, \code{b}, \code{c}, \code{d}, \code{B_linear}, \code{r_squared} (of the linear
+fit) and \code{source} (see \code{\link[=wound_coefficients]{wound_coefficients()}}).
 }
 \description{
 Runs the numerical wound model for any symmetrical probe and fits the

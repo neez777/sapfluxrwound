@@ -9,7 +9,8 @@ save_wound_coefficients(coefficients, file, overwrite = FALSE)
 \arguments{
 \item{coefficients}{A data frame from \code{\link[=wound_coefficients]{wound_coefficients()}} or
 \code{\link[=model_wound_coefficients]{model_wound_coefficients()}}. Tables for several probes can go in one
-file: combine them with \code{\link[=rbind]{rbind()}} first.}
+file: combine them with \code{\link[=rbind]{rbind()}} first. Tables for one probe at different
+thermal diffusivities need a file each.}
 
 \item{file}{Path of the file to write, ending in \code{.csv}.}
 

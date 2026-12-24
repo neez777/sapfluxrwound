@@ -11,8 +11,9 @@ reproduces the published tables to within 2%. It is a companion to
 
 ## Do you need it?
 
-sapfluxr already has coefficients for 5, 6, 7.5 and 8 mm needle spacing. Use
-sapfluxrwound for anything else.
+sapfluxr already has coefficients for 5, 6, 7.5 and 8 mm needle spacing, in wood
+with a thermal diffusivity of 0.0025 cm²/s. Use sapfluxrwound for any other
+spacing or diffusivity.
 
 ## Use
 
@@ -30,13 +31,34 @@ Then in sapfluxr:
 x <- correct_wound(x, coefficients = "wound_7mm.csv")
 ```
 
-Spacings of 6.5 to 10 mm with 1.0 to 2.0 mm needles and a 2 s pulse are
-included and return at once. For any other probe the model runs, which takes
-about 50 minutes on one core with 1.3 mm needles. Set `cores` to use more:
+Coefficients for these probes, with a 2 s pulse, are included and return at once:
+
+| Needle spacing | Needle diameter | From |
+|---|---|---|
+| 5 and 6 mm | 1.3 mm | the tables of Burgess et al. (2001) |
+| 6.5 to 10 mm | 1.0 to 2.0 mm | the model |
+
+For any other probe the model runs, which takes about 50 minutes on one core
+with 1.3 mm needles. Set `cores` to use more:
 
 ```r
 coefs <- wound_coefficients(spacing = 12, needle_diameter = 2.4, cores = 8)
 ```
+
+### Wood with another thermal diffusivity
+
+Give the thermal diffusivity (cm²/s) that the velocities were calculated with:
+
+```r
+coefs <- wound_coefficients(spacing = 7, needle_diameter = 1.3, diffusivity = 0.0020)
+save_wound_coefficients(coefs, "wound_7mm_k0.002.csv")
+```
+
+From 0.0014 to 0.0040 the included coefficients are adjusted, which takes no
+time. For 0.0020 to 0.0035 they are within about 2% of a full run of the model
+for the linear equation, and 3% for the cubic. Coefficients are only right for
+velocities calculated with the same diffusivity, so sapfluxr warns when a file's
+is different.
 
 `model_wound_coefficients()` gives full control of the model's settings.
 

@@ -1,4 +1,5 @@
-# The published tables the model is calibrated and checked against.
+# The published tables: what wound_coefficients() gives for 5 and 6 mm spacing,
+# and what the model is calibrated and checked against.
 
 #' Wound Correction Coefficients for 5mm Probe Spacing
 #'

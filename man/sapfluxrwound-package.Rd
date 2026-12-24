@@ -6,7 +6,7 @@
 \alias{sapfluxrwound-package}
 \title{sapfluxrwound: Wound Correction Coefficients for Heat Ratio Sap Flow Probes}
 \description{
-Models the wound correction coefficients that heat ratio method sap flow measurements need, for probes that have no published values. A two-dimensional numerical model of a heat pulse in wounded sapwood (Swanson and Whitfield (1981) \doi{10.1093/jxb/32.1.221}), calibrated to the published tables for 5 and 6 mm needle spacing (Burgess et al. (2001) \doi{10.1093/treephys/21.9.589}), is run for the probe's needle spacing, needle diameter and heat pulse duration. Coefficients for spacings of 6.5 to 10 mm and needles of 1.0 to 2.0 mm are included. The results are saved as a text file that the 'sapfluxr' package reads.
+Models the wound correction coefficients that heat ratio method sap flow measurements need, for probes that have no published values. A two-dimensional numerical model of a heat pulse in wounded sapwood (Swanson and Whitfield (1981) \doi{10.1093/jxb/32.1.221}), calibrated to the published tables for 5 and 6 mm needle spacing (Burgess et al. (2001) \doi{10.1093/treephys/21.9.589}), is run for the probe's needle spacing, needle diameter and heat pulse duration. Coefficients for spacings of 6.5 to 10 mm and needles of 1.0 to 2.0 mm are included, as are the published tables, and are adjusted to the thermal diffusivity of the wood. The results are saved as a text file that the 'sapfluxr' package reads.
 }
 \seealso{
 Useful links:

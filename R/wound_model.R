@@ -156,9 +156,9 @@ fit_wound_coefficients <- function(vh, vc) {
 #'   tables.
 #'
 #' @return A data frame with one row per wound width: `spacing_mm`,
-#'   `needle_diameter_mm`, `pulse_s`, `wound_diameter_cm`, `b`, `c`, `d`,
-#'   `B_linear`, `r_squared` (of the linear fit) and `source` (see
-#'   [wound_coefficients()]).
+#'   `needle_diameter_mm`, `pulse_s`, `diffusivity_cm2_s`,
+#'   `wound_diameter_cm`, `b`, `c`, `d`, `B_linear`, `r_squared` (of the linear
+#'   fit) and `source` (see [wound_coefficients()]).
 #'
 #' @references
 #' Burgess S.S.O., Adams M.A., Turner N.C., Beverly C.R., Ong C.K., Khan A.A.H.
@@ -263,7 +263,9 @@ model_wound_coefficients <- function(spacing,
   rows <- lapply(wound_diameters, function(w) {
     i <- jobs$wound == w
     cbind(data.frame(spacing_mm = spacing, needle_diameter_mm = needle_diameter,
-                     pulse_s = pulse_duration, wound_diameter_cm = w),
+                     pulse_s = pulse_duration,
+                     diffusivity_cm2_s = settings$diffusivity_cm2_s,
+                     wound_diameter_cm = w),
           fit_wound_coefficients(vh[i], jobs$vc[i]))
   })
   out <- do.call(rbind, rows)

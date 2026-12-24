@@ -8,6 +8,7 @@ wound_coefficients(
   spacing,
   needle_diameter = 1.3,
   pulse_duration = 2,
+  diffusivity = 0.0025,
   cores = 1
 )
 }
@@ -20,40 +21,77 @@ stainless steel.}
 
 \item{pulse_duration}{Heat pulse duration, s.}
 
+\item{diffusivity}{Thermal diffusivity of the wood, cm^2/s. Sapwood is
+usually 0.0015 to 0.0035.}
+
 \item{cores}{Number of R processes used if the model has to be run.}
 }
 \value{
-A data frame with one row per wound width, from the needle diameter
-(a wound no wider than the drilled hole) to 0.40 cm:
+A data frame with one row per wound width. Widths run from the
+needle diameter (a wound no wider than the drilled hole) to 0.40 cm, or
+from 0.17 to 0.30 cm for the published tables:
 \describe{
 \item{spacing_mm}{Heater to sensor needle distance, mm}
 \item{needle_diameter_mm}{Needle diameter, mm}
 \item{pulse_s}{Heat pulse duration, s}
+\item{diffusivity_cm2_s}{Thermal diffusivity of the wood, cm^2/s}
 \item{wound_diameter_cm}{Wound width, cm}
 \item{b, c, d}{Coefficients of \verb{Vc = b Vh + c Vh^2 + d Vh^3}}
 \item{B_linear}{Coefficient of \verb{Vc = B Vh}}
-\item{r_squared}{Fit of the linear equation}
-\item{source}{The sapfluxrwound version, and any settings that differ
-from the defaults}
+\item{r_squared}{Fit of the linear equation. \code{NA} for adjusted
+coefficients, which weren't fitted themselves}
+\item{source}{The published table or sapfluxrwound version they came
+from, any settings that differ from the defaults, and whether they
+were adjusted}
 }
 }
 \description{
 Gives the coefficients that correct heat ratio method velocities for the
-wound around the needles. Probes with 6.5 to 10 mm needle spacing, 1.0 to
-2.0 mm needles and a 2 s pulse are covered by coefficients shipped with the
-package and are returned at once, interpolated to the exact geometry. For
-any other symmetrical probe the numerical model is run with
-\code{\link[=model_wound_coefficients]{model_wound_coefficients()}}, which is slow (about 50 minutes on one core
-for 1.3 mm needles).
+wound around the needles, in wood with a given thermal diffusivity. Two sets
+come with the package, both for a 2 s pulse, and are returned at once:
 }
 \details{
+\itemize{
+\item for 5 and 6 mm needle spacing with 1.3 mm needles, the tables published by
+Burgess et al. (2001), for wounds of 1.7 to 3.0 mm;
+\item for 6.5 to 10 mm spacing with 1.0 to 2.0 mm needles, modelled
+coefficients, interpolated to the probe's exact size.
+}
+
+For any other symmetrical probe the numerical model is run with
+\code{\link[=model_wound_coefficients]{model_wound_coefficients()}}, which is slow (about 50 minutes on one core
+for 1.3 mm needles).
+
 Save the result with \code{\link[=save_wound_coefficients]{save_wound_coefficients()}} and give the file to
 sapfluxr.
 }
+\section{Thermal diffusivity}{
+
+Use the \code{diffusivity} that the velocities were calculated with: the
+coefficients are only right for that one.
+
+The coefficients that come with the package are for 0.0025 cm^2/s. For any
+other value from 0.0014 to 0.0040 they are adjusted, without running the
+model. With \eqn{\lambda = \sqrt{0.0025 / k}}, \code{B_linear} and \code{b} are raised
+to the power \eqn{\lambda}, \code{c} is multiplied by \eqn{\lambda^{2.6}} and \code{d}
+by \eqn{\lambda^{4.8}}. From 0.0020 to 0.0035, the corrected velocity is
+within about 2\% of a full model run with the linear equation, and 3\% with
+the cubic one. Outside 0.0014 to 0.0040 the model is run instead.
+}
+
 \examples{
 # Covered by the shipped coefficients, so there is nothing to wait for
 coefs <- wound_coefficients(spacing = 7, needle_diameter = 1.3)
 head(coefs)
+
+# The same probe in wood with a lower thermal diffusivity
+head(wound_coefficients(spacing = 7, needle_diameter = 1.3, diffusivity = 0.0020))
+}
+\references{
+Burgess S.S.O., Adams M.A., Turner N.C., Beverly C.R., Ong C.K., Khan A.A.H.
+& Bleby T.M. (2001) An improved heat pulse method to measure low and
+reverse rates of sap flow in woody plants. \emph{Tree Physiology} 21, 589-598.
+\doi{10.1093/treephys/21.9.589}
 }
 \seealso{
 \code{\link[=model_wound_coefficients]{model_wound_coefficients()}}, \code{\link[=save_wound_coefficients]{save_wound_coefficients()}}
