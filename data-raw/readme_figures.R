@@ -34,7 +34,7 @@ hrm <- function(r, to = 100) {
   use <- r$times >= 60 & r$times <= to & r$times == round(r$times)
   3600 * r$k / r$spacing * log(mean(r$downstream[use] / r$upstream[use]))
 }
-# Temperatures relative to the warmest the downstream needle gets without a
+# Temperatures relative to the warmest the downstream probe gets without a
 # wound, in bands on a log scale (even bands also keep the GIF small)
 unit <- max(runs$sound$downstream)
 heat_breaks <- 10^seq(-2, 1, by = 0.25)
@@ -43,7 +43,7 @@ heat_scale <- function(...) {
   scale_fill_gradientn(
     colours = heat_cols, limits = c(-2, 1), breaks = c(-2, -1, 0, 1),
     labels = c("0.01", "0.1", "1", "10"), oob = scales::squish,
-    name = "Temperature rise (relative)", ...)
+    name = "Temperature increase (relative)", ...)
 }
 # Cells of one frame, both halves of the slice
 slice <- function(r, frame, xlim, ylim, band = TRUE) {
@@ -102,15 +102,15 @@ map_panel <- function(r, frame, title, wound_mm) {
     heat_scale(guide = "none") +
     scale_x_continuous(labels = minus) + scale_y_continuous(labels = minus, breaks = c(-5, 0, 5)) +
     coord_equal(expand = FALSE, xlim = xl, ylim = yl) +
-    labs(title = title, x = "Distance along the stem (mm)", y = "Distance around (mm)")
+    labs(title = title, x = "Distance along the stem (mm)", y = "Distance around stem (mm)")
 }
 trace_panel <- function(r, frame) {
   k <- seq_len(frame)
-  d <- rbind(data.frame(t = c(0, r$times[k]), temp = c(0, r$upstream[k]), needle = "Upstream needle"),
-             data.frame(t = c(0, r$times[k]), temp = c(0, r$downstream[k]), needle = "Downstream needle"))
+  d <- rbind(data.frame(t = c(0, r$times[k]), temp = c(0, r$upstream[k]), needle = "Upstream probe"),
+             data.frame(t = c(0, r$times[k]), temp = c(0, r$downstream[k]), needle = "Downstream probe"))
   d$temp <- d$temp / unit
   now <- r$times[frame]
-  text <- if (now < 60) "" else sprintf("HRM reads\n%.1f %s", hrm(r, now), per_hour)
+  text <- if (now < 60) "" else sprintf("HRM returns\n%.1f %s", hrm(r, now), per_hour)
   ggplot(d, aes(t, temp, colour = needle)) +
     annotate("rect", xmin = 60, xmax = 100, ymin = 0, ymax = 1.5, fill = "grey92") +
     geom_line(linewidth = 0.9) +
@@ -119,11 +119,11 @@ trace_panel <- function(r, frame) {
              lineheight = 0.95) +
     annotate("text", x = 2, y = 1.36, label = sprintf("%.0f s", now), hjust = 0, size = 4.4,
              colour = "grey30") +
-    scale_colour_manual(values = c(`Upstream needle` = up_col, `Downstream needle` = down_col),
-                        breaks = c("Downstream needle", "Upstream needle"), name = NULL) +
+    scale_colour_manual(values = c(`Upstream probe` = up_col, `Downstream probe` = down_col),
+                        breaks = c("Downstream probe", "Upstream probe"), name = NULL) +
     scale_x_continuous(limits = c(0, 100), expand = expansion(c(0, 0.02))) +
     scale_y_continuous(limits = c(0, 1.5), expand = c(0, 0), breaks = c(0, 0.5, 1)) +
-    labs(x = "Time from the start of the pulse (s)", y = "Rise (relative)") +
+    labs(x = "Time from the start of the pulse (s)", y = "Temperature increase") +
     theme(legend.position = "none")
 }
 legend_row <- function() {
@@ -135,9 +135,9 @@ legend_row <- function() {
             legend.margin = margin(0, 0, 0, 0)),
     "guide-box-bottom")
   line <- get_plot_component(
-    ggplot(data.frame(x = c(1, 2, 1, 2), y = 1, needle = rep(c("Downstream needle", "Upstream needle"), each = 2)),
+    ggplot(data.frame(x = c(1, 2, 1, 2), y = 1, needle = rep(c("Downstream probe", "Upstream probe"), each = 2)),
            aes(x, y, colour = needle)) + geom_line(linewidth = 1) +
-      scale_colour_manual(values = c(`Upstream needle` = up_col, `Downstream needle` = down_col), name = NULL) +
+      scale_colour_manual(values = c(`Upstream probe` = up_col, `Downstream probe` = down_col), name = NULL) +
       theme(legend.position = "bottom", legend.text = element_text(size = 11),
             legend.margin = margin(0, 0, 0, 0)), "guide-box-bottom")
   plot_grid(heat, line, nrow = 1, rel_widths = c(1.05, 1))
@@ -146,10 +146,10 @@ if ("pulse" %in% what) {
   key <- legend_row()
   make_gif("heat-pulse", function(f) {
     plot_grid(
-      ggdraw() + draw_label(sprintf("The same sap flow in both: a true velocity of 20 %s", per_hour), size = 12,
+      ggdraw() + draw_label(sprintf("Imposed velocity of 20 %s in both", per_hour), size = 12,
                             colour = "grey30", x = 0.01, hjust = 0),
-      plot_grid(map_panel(runs$sound, f, "Needles, no wound", 0),
-                map_panel(runs$wounded, f, "Needles in a 2.4 mm wound", 2.4),
+      plot_grid(map_panel(runs$sound, f, "Without a wound", 0),
+                map_panel(runs$wounded, f, "With a 2.4 mm wound", 2.4),
                 trace_panel(runs$sound, f), trace_panel(runs$wounded, f),
                 nrow = 2, align = "v", axis = "lr", rel_heights = c(1.12, 1)),
       key, ncol = 1, rel_heights = c(0.06, 1, 0.09))
@@ -168,9 +168,9 @@ stencil_panel <- function() {
                  linewidth = 0.9, arrow = arrow(length = unit(6, "pt"), type = "closed", ends = "both")) +
     annotate("segment", x = -1.42, xend = 0.32, y = -0.22, yend = -0.22, colour = up_col,
              linewidth = 1.3, arrow = arrow(length = unit(7, "pt"), type = "closed")) +
-    annotate("text", x = 0, y = -1.95, label = "Heat soaks between\nneighbouring cells", colour = "#B2182B",
+    annotate("text", x = 0, y = -1.95, label = "Conduction between\nneighbouring squares", colour = "#B2182B",
              size = 4, lineheight = 0.95) +
-    annotate("text", x = 0, y = -2.95, label = "Sap carries heat\ndownstream, except\nin wound and needles", colour = up_col,
+    annotate("text", x = 0, y = -2.95, label = "Advection downstream,\nexcept in the wound\nand probes", colour = up_col,
              size = 4, lineheight = 0.95) +
     coord_equal(xlim = c(-1.6, 1.6), ylim = c(-3.6, 1.6), expand = FALSE) +
     labs(title = "In every 0.1 s step") + theme_void(base_size = 12) +
@@ -182,7 +182,7 @@ if ("grid" %in% what) {
   heater <- circle(0)
   heater <- heater[heater$y >= gy[1], ]
   r <- runs$close_up
-  # Hotter than the needles ever get, so the scale runs from 0.1 to 100
+  # Hotter than the temperature probes ever get, so the scale runs from 0.1 to 100
   hot <- scale_fill_gradientn(colours = viridisLite::inferno(48), limits = c(-1, 2),
                               oob = scales::squish, guide = "none")
   cat("Hottest cell, relative:", round(max(r$cells) / unit, 1), "\n")
@@ -198,16 +198,16 @@ if ("grid" %in% what) {
       geom_tile(aes(fill = heat), colour = "grey35", linewidth = 0.12, width = 0.1, height = 0.1) +
       geom_path(data = circle(0), colour = "white", linewidth = 0.7) +
       geom_hline(yintercept = 1.2, colour = "white", linetype = "dashed", linewidth = 0.7) +
-      tag(2.95, 2.0, "sapwood: heat soaks, and sap carries it") +
-      tag(2.95, 0.98, "wound: heat only soaks") +
-      annotate("text", x = 0, y = 0, label = "heater\nneedle", size = 3.6, lineheight = 0.9,
+      tag(2.95, 2.0, "sapwood: conduction and advection") +
+      tag(2.95, 0.98, "wound: conduction only") +
+      annotate("text", x = 0, y = 0, label = "heater\nprobe", size = 3.6, lineheight = 0.9,
                colour = if (now < 1) "white" else "black") +
       hot +
       scale_x_continuous(labels = minus) + scale_y_continuous(labels = minus) +
       coord_equal(xlim = gx + c(-0.05, 0.05), ylim = gy + c(-0.05, 0.05), expand = FALSE) +
-      labs(title = sprintf("%.1f s: step %d", now, as.integer(round(now / 0.1))),
-           subtitle = "Each square is one 0.1 mm cell. Brighter is hotter (log scale)",
-           x = "Distance along the stem (mm)", y = "Distance around (mm)")
+      labs(title = sprintf("%.1f s (time step %d)", now, as.integer(round(now / 0.1))),
+           subtitle = "Each square is 0.1 mm wide. Brighter is hotter (log scale)",
+           x = "Distance along the stem (mm)", y = "Distance around stem (mm)")
     plot_grid(map, stencil, nrow = 1, rel_widths = c(1, 0.33))
   }, which(r$times <= 10), 880, 430, 4, 12)
 }
@@ -216,21 +216,21 @@ if ("grid" %in% what) {
 if ("fit" %in% what) {
   cf <- runs$coefficients
   vh <- seq(0, 19.4, length.out = 200)
-  eq <- rbind(data.frame(vh, vc = cf$B_linear * vh, eq = "Linear"),
-              data.frame(vh, vc = cf$b * vh + cf$c * vh^2 + cf$d * vh^3, eq = "Cubic"))
+  eq <- rbind(data.frame(vh, vc = cf$B_linear * vh, eq = "Linear (B)"),
+              data.frame(vh, vc = cf$b * vh + cf$c * vh^2 + cf$d * vh^3, eq = "Polynomial (b, c, d)"))
   p <- ggplot(eq, aes(vh, vc)) +
     geom_abline(slope = 1, intercept = 0, colour = "grey55", linetype = "dashed", linewidth = 0.5) +
     geom_line(aes(colour = eq), linewidth = 0.9) +
     geom_point(data = runs$fit, shape = 21, fill = "white", size = 2.8, stroke = 0.8) +
-    annotate("text", x = 16.2, y = 12.6, label = "no correction needed", colour = "grey40", size = 3.7) +
-    scale_colour_manual(values = c(Cubic = up_col, Linear = down_col), name = NULL) +
+    annotate("text", x = 16.2, y = 12.6, label = "no correction (1:1)", colour = "grey40", size = 3.7) +
+    scale_colour_manual(values = c(`Polynomial (b, c, d)` = up_col, `Linear (B)` = down_col), name = NULL) +
     scale_x_continuous(limits = c(0, 20), expand = expansion(c(0, 0.02))) +
     scale_y_continuous(limits = c(0, 42), expand = expansion(c(0, 0.02))) +
-    labs(title = "Nine runs of the model and the two fitted equations",
-         subtitle = "Needles 7.5 mm from the heater, 1.3 mm in diameter, in a 2.4 mm wound",
-         x = bquote("Velocity the probe reports, " * italic(V)[h] ~ "(cm" ~ h^-1 * ")"),
-         y = bquote("True velocity, " * italic(V)[c] ~ "(cm" ~ h^-1 * ")")) +
-    theme(legend.position = "inside", legend.position.inside = c(0.1, 0.88),
+    labs(title = "Nine model runs and the two fitted equations",
+         subtitle = "Probe spacing 7.5 mm, probe diameter 1.3 mm, wound diameter 2.4 mm",
+         x = bquote("Heat pulse velocity from HRM, " * italic(V)[h] ~ "(cm" ~ h^-1 * ")"),
+         y = bquote("Imposed velocity, " * italic(V)[c] ~ "(cm" ~ h^-1 * ")")) +
+    theme(legend.position = "inside", legend.position.inside = c(0.19, 0.88),
           legend.text = element_text(size = 12))
   ragg::agg_png(file.path(out, "fitted-equations.png"), width = 1240, height = 800, res = 192)
   print(p); grDevices::dev.off()
