@@ -217,12 +217,12 @@ temperatures. The ratio of the two temperature increases is averaged over 41 rea
 taken every second from 60 to 100 s after the start of the pulse:
 
 ```math
-V_h = \frac{k}{x}\,\ln\left(\,\overline{\frac{\Delta T_d}{\Delta T_u}}\,\right) \times 3600
+V_h = \frac{k}{x}\,\ln\left(\frac{1}{41}\sum_{t=60}^{100}\frac{\Delta T_d}{\Delta T_u}\right) \times 3600
 \qquad \text{(Equation 7)}
 ```
 
-where the bar indicates the average. Table 2 compares the velocity returned by HRM with
-an imposed velocity of 20 cm h⁻¹.
+where *t* is the time of each reading (s). Table 2 compares the velocity returned by HRM
+with an imposed velocity of 20 cm h⁻¹.
 
 **Table 2.** Heat pulse velocity returned by HRM for an imposed velocity of 20 cm h⁻¹,
 with a probe spacing of 7.5 mm and a probe diameter of 1.3 mm.
